@@ -23,6 +23,7 @@ não for "estado atual" tem lugar próprio, listado em "Onde está cada coisa".
 ## Em desenvolvimento (sem número)
 
 Aba **Guias** redesenhada, 3 guias novos, rodapé com Discord, a aba **Builds** e a **Central de ajuda** (botão ? ao lado da engrenagem de Configurações) (catálogo de 10 builds de criadores, com a arte oficial das ascendências).
+**Minha build + overlay da build** (branch `overlay-builds`, contribuição de kiwor101, ainda sem PR): importa `.build`/`.zip` do Build Planner ou código do PoB, mostra etapas, gemas, boneco de itens e a árvore desenhada, e um overlay no jogo. Tudo em [funcionalidades/minha-build.md](funcionalidades/minha-build.md) (o que mudou, arquivos, dados, próximos passos).
 Detalhes em [releases/EM_DESENVOLVIMENTO.md](releases/EM_DESENVOLVIMENTO.md); como criar um guia em [funcionalidades/guias.md](funcionalidades/guias.md); como cadastrar uma build em [funcionalidades/builds.md](funcionalidades/builds.md).
 
 ## Bugs em investigação
@@ -65,6 +66,7 @@ Detalhes em [releases/EM_DESENVOLVIMENTO.md](releases/EM_DESENVOLVIMENTO.md); co
 | Segurança, privacidade, regras da GGG | [SEGURANCA.md](SEGURANCA.md) · [PRIVACIDADE.md](PRIVACIDADE.md) · [POLITICAS_GGG.md](POLITICAS_GGG.md) |
 | O que existe em cada aba | [funcionalidades/visao-por-aba.md](funcionalidades/visao-por-aba.md) |
 | Checagem de preço · GuideEngine · Guias · Builds | [checagem-preco](funcionalidades/checagem-preco.md) · [guide-engine](funcionalidades/guide-engine.md) · [guias](funcionalidades/guias.md) · [builds](funcionalidades/builds.md) |
+| Minha build e overlay da build (PoB, Build Planner, árvore) | [funcionalidades/minha-build.md](funcionalidades/minha-build.md) |
 | Limitações conhecidas | [LIMITACOES.md](LIMITACOES.md) |
 | O que o autor ainda precisa testar no jogo | [TESTES_PENDENTES.md](TESTES_PENDENTES.md) |
 | Migração dos módulos do Exile-UI | [migracao-exile-ui.md](migracao-exile-ui.md) |

@@ -73,6 +73,7 @@ carregada num `iframe` dentro do OBS, que recebe os mesmos dados da janela real.
 | `core/` | Serviços: `LogWatcherService`, `GuideEngine`, `TimerService`, `LevelService`, `HudSyncService`, `ConfigService`, `DataService`, `MapInfoService`, i18n |
 | `pages/` | `campaign` (Progressão, Recompensas, Desempenho), `regex`, `maps`, `macros`, `settings`, `coming-soon` (Profit e Craft) |
 | `hud/`, `item/`, `macros/`, `quick-regex/`, `price/` | Overlays do jogo (`price/` = checagem de preço; lógica em `core/price/`) |
+| `widgets/` | Widgets por cima do jogo: alarme, notas e **build** (overlay da "Minha build"; lógica em `core/pob/`, ver [funcionalidades/minha-build.md](funcionalidades/minha-build.md)) |
 | `shared/` | Ícones, texto do guia, recompensas, selo do canal, `overlay-menu.scss` (visual comum dos menus rápidos de regex e macros), `hotkey-field` (campo de atalho) e `feature-settings` (painéis de ajustes de cada aba) |
 | `shell/` | Menu superior e barra de status |
 

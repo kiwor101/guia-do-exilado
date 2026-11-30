@@ -5,6 +5,9 @@ nem ensina a build** (sem árvore, equipamentos ou gemas): ele leva o jogador ao
 Building) e valoriza o criador (YouTube, Twitch). Código: `src/app/pages/builds/` (tela), `src/app/core/builds/builds.service.ts`
 (dados e favoritas), catálogo em `public/data/builds.json`.
 
+> A sub-aba **Minha build** (importar uma build e acompanhar no jogo, com overlay) é outra função, descrita em
+> [minha-build.md](minha-build.md).
+
 ## O que a tela faz
 
 - **Biblioteca:** busca (nome, habilidade, classe, ascendência, criador, sem acentos), **classe** (só as que existem no catálogo),
