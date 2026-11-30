@@ -4,6 +4,7 @@ import { TWITCH_PATH, YOUTUBE_PATH } from '../../core/brand-paths';
 import { BuildsService, type BuildEntry, type BuildPurpose, type ContentLang } from '../../core/builds/builds.service';
 import { TPipe } from '../../core/i18n/i18n';
 import { IconComponent } from '../../shared/icon.component';
+import { MyBuildViewComponent } from './my-build-view.component';
 
 /** Minúsculas e sem acentos, para a busca. */
 const norm = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -26,13 +27,15 @@ const CLASS_ICON: Record<string, string> = {
  */
 @Component({
   selector: 'app-builds',
-  imports: [TPipe, IconComponent],
+  imports: [TPipe, IconComponent, MyBuildViewComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './builds.component.html',
   styleUrl: './builds.component.scss',
 })
 export class BuildsComponent {
   protected readonly svc = inject(BuildsService);
+  /** Biblioteca de builds de criadores ou "Minha build" (código do Path of Building). */
+  protected readonly view = signal<'library' | 'mine'>('library');
   protected readonly twitchPath = TWITCH_PATH;
   protected readonly youtubePath = YOUTUBE_PATH;
 

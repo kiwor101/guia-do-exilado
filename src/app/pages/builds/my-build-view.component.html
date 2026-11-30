@@ -1,0 +1,290 @@
+@let b = build();
+@if (!b || replacing()) {
+  <section class="card import" [class.drag]="dragging()" (dragover)="onDragOver($event)" (dragleave)="dragging.set(false)" (drop)="onDrop($event)">
+    <div class="eyebrow">{{ 'mb.eyebrow' | t }}</div>
+    <h2>{{ 'mb.importTitle' | t }}</h2>
+
+    <div class="opt">
+      <h3><app-icon name="folder" [size]="18" /> {{ 'mb.filesTitle' | t }}</h3>
+      <p class="hint">{{ 'mb.filesHint' | t }}</p>
+      <label class="btn primary file">
+        <app-icon name="download" [size]="18" /> {{ 'mb.pickFiles' | t }}
+        <input type="file" accept=".build,.zip,.json" multiple (change)="pickFiles($event)" [disabled]="svc.loading()" />
+      </label>
+    </div>
+
+    <div class="opt">
+      <h3><app-icon name="copy" [size]="18" /> {{ 'mb.codeTitle' | t }}</h3>
+      <p class="hint">{{ 'mb.codeHint' | t }}</p>
+      <textarea rows="4" spellcheck="false" [value]="text()" (input)="text.set($any($event.target).value)" [placeholder]="'mb.placeholder' | t"></textarea>
+      <div class="actions">
+        <button class="btn" [disabled]="svc.loading() || !text().trim()" (click)="importCode()">{{ 'mb.importCode' | t }}</button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="err"><app-icon name="info" [size]="16" /> {{ 'mb.err.' + error() | t }}</p>
+    }
+    <p class="privacy">{{ 'mb.privacy' | t }}</p>
+    @if (b) {
+      <div class="actions">
+        <button class="btn ghost" (click)="replacing.set(false); error.set(null)">{{ 'mb.cancel' | t }}</button>
+      </div>
+    }
+  </section>
+}
+
+@if (b && !replacing()) {
+  @let st = stage();
+  <header class="head">
+    <div>
+      <div class="eyebrow">{{ b.className }}@if (b.ascendancy) { · {{ b.ascendancy }} }</div>
+      <h2>{{ b.title || ('mb.level' | t: { n: b.level }) }}</h2>
+      <p class="sum">
+        @if (b.author) {
+          {{ 'mb.by' | t: { a: b.author } }} ·
+        }
+        {{ (b.source === 'pob' ? 'mb.srcPob' : 'mb.srcPlanner') | t }}
+        @if (b.level) {
+          · {{ 'mb.level' | t: { n: b.level } }}
+        }
+      </p>
+    </div>
+    <div class="actions">
+      <button class="btn small" [class.primary]="!svc.overlay()" (click)="svc.overlay.set(!svc.overlay())">
+        <app-icon name="window" [size]="16" /> {{ (svc.overlay() ? 'mb.hideInGame' : 'mb.showInGame') | t }}
+      </button>
+      @if (b.link) {
+        <button class="btn small" (click)="open(b.link)"><app-icon name="globe" [size]="16" /> {{ 'mb.openGuide' | t }}</button>
+      }
+      <button class="btn small" (click)="replacing.set(true)"><app-icon name="swap" [size]="16" /> {{ 'mb.replace' | t }}</button>
+      <button class="btn small ghost danger" (click)="remove()"><app-icon name="trash" [size]="16" /> {{ 'mb.remove' | t }}</button>
+    </div>
+  </header>
+
+  @if (b.stages.length > 1) {
+    <nav class="stages" [attr.aria-label]="'mb.stages' | t">
+      @for (s of b.stages; track $index) {
+        <button [class.on]="stage() === s" (click)="svc.stageIdx.set($index); slotSel.set('')">{{ s.name }}</button>
+      }
+    </nav>
+  }
+
+  @if (st) {
+    <!-- ===================== Gemas ===================== -->
+    <h3 class="sec"><app-icon name="gem" [size]="18" /> {{ 'mb.skills' | t }}</h3>
+    <div class="grid">
+      @for (s of skills(); track $index) {
+        @let main = s.gems.find((g) => !g.support) ?? s.gems[0];
+        <div class="card skill" [class.off]="!s.enabled" [class.main]="s.main">
+          <div class="top">
+            <div class="gem-ico big">
+              @if (main && art.gem(main.id); as src) {
+                <img [src]="src" alt="" loading="lazy" />
+              } @else {
+                <app-icon name="gem" [size]="26" />
+              }
+            </div>
+            <div class="sk-title">
+              <strong>{{ s.title }}</strong>
+              <div class="chips">
+                @if (s.main) {
+                  <span class="chip main-chip">{{ 'mb.main' | t }}</span>
+                }
+                @if (hasRange(s.range)) {
+                  <span class="chip lv">{{ 'mb.fromLevel' | t: { n: s.range![0] } }}</span>
+                }
+                @if (s.slot) {
+                  <span class="chip">{{ s.slot }}</span>
+                }
+                @if (main?.level) {
+                  <span class="chip">{{ 'mb.gemLevel' | t: { l: main!.level! } }}@if (main?.quality) { · {{ main!.quality }}% }</span>
+                }
+              </div>
+            </div>
+          </div>
+          @if (s.gems.length > 1) {
+            <ul class="sups">
+              @for (g of s.gems; track $index) {
+                @if (g !== main) {
+                  <li [class.off]="!g.enabled" [title]="g.note">
+                    <span class="gem-ico">
+                      @if (art.gem(g.id); as src) {
+                        <img [src]="src" alt="" loading="lazy" />
+                      }
+                    </span>
+                    <span class="gname">{{ g.name }}</span>
+                    <span class="glv">
+                      @if (g.level && g.level > 1) {
+                        {{ 'mb.gemLevel' | t: { l: g.level } }}
+                      } @else if (hasRange(g.range)) {
+                        {{ 'mb.fromLevel' | t: { n: g.range![0] } }}
+                      }
+                    </span>
+                  </li>
+                }
+              }
+            </ul>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- ===================== Equipamentos ===================== -->
+    <h3 class="sec"><app-icon name="shirt" [size]="18" /> {{ 'mb.gear' | t }}</h3>
+    @if (!st.items.length) {
+      <p class="hint">{{ 'mb.noItems' | t }}</p>
+    } @else {
+      <div class="gear">
+        <div class="doll" (pointerleave)="slotHover.set('')">
+          @for (s of emptySlots(); track s) {
+            <div class="slot empty" [style]="cell(s)"><app-icon [name]="slotIcon(s)" [size]="22" [stroke]="1.4" /></div>
+          }
+          @for (it of dollItems(); track it.slot) {
+            @let a = itemArt(it);
+            <button
+              type="button"
+              [class]="'slot ' + rarityClass(it.rarity)"
+              [class.on]="selected() === it"
+              [style]="cell(it.slot)"
+              (pointerenter)="slotHover.set(it.slot)"
+              (click)="slotSel.set(it.slot)"
+              [attr.aria-label]="it.slot"
+            >
+              @if (a) {
+                <img [src]="a.src" alt="" loading="lazy" />
+              } @else {
+                <app-icon [name]="slotIcon(it.slot)" [size]="24" [stroke]="1.4" />
+              }
+              @if (hasRange(it.range)) {
+                <span class="lv-badge">{{ it.range![0] }}</span>
+              }
+            </button>
+          }
+        </div>
+
+        @if (selected(); as it) {
+          <div [class]="'card detail ' + rarityClass(it.rarity)">
+            <div class="d-slot">
+              <span>{{ it.slot }}</span>
+              @if (hasRange(it.range)) {
+                <span class="lv">{{ 'mb.fromLevel' | t: { n: it.range![0] } }}</span>
+              }
+            </div>
+            <div class="d-head">
+              @if (it.name) {
+                <div class="name">{{ uniqueName(it.name) }}</div>
+              }
+              @if (it.base) {
+                <div class="base">{{ baseName(it.base) }}</div>
+              }
+            </div>
+            @if (it.mods.length) {
+              <ul class="mods">
+                @for (m of it.mods; track $index) {
+                  <li [class]="'m-' + m.kind">{{ m.text }}</li>
+                }
+              </ul>
+            }
+            @if (it.note) {
+              <p class="note">{{ it.note }}</p>
+            }
+            @if (it.corrupted) {
+              <div class="corr">{{ 'mb.corrupted' | t }}</div>
+            }
+          </div>
+        }
+      </div>
+      @if (otherItems().length) {
+        <div class="others">
+          @for (it of otherItems(); track $index) {
+            <button type="button" class="chip" [class.on]="selected() === it" (click)="slotSel.set(it.slot)">{{ it.slot }}</button>
+          }
+        </div>
+      }
+    }
+
+    <!-- ===================== Árvore ===================== -->
+    <h3 class="sec"><app-icon name="branch" [size]="18" /> {{ 'mb.tree' | t }}</h3>
+    <p class="hint">
+      {{ 'mb.treeCount' | t: { n: st.passives.length } }}
+      @if (newCount() && multiStage()) {
+        · <span class="new-txt">{{ 'mb.treeNew' | t: { n: newCount() } }}</span>
+      }
+      @if (st.removed.length) {
+        · <span class="gone-txt">{{ 'mb.treeRemoved' | t: { n: st.removed.length } }}</span>
+      }
+      · {{ 'mb.treeHelp' | t }}
+    </p>
+    <div class="trees">
+      <div class="tree-box main-tree">
+        <app-passive-tree [alloc]="allocSet()" [fresh]="freshSet()" [removed]="removedSet()" (tip)="treeTip.set($event)" />
+        @if (treeTip(); as tp) {
+          @let info = tipInfo(tp.id);
+          <div class="tip" [style.left.px]="tp.x + 16" [style.top.px]="tp.y + 16" [class]="'tip ' + info.state">
+            <strong>{{ info.name }}</strong>
+            @for (l of info.stats; track $index) {
+              <div>{{ l }}</div>
+            }
+          </div>
+        }
+      </div>
+      @if (b.ascendancy) {
+        <div class="tree-box asc-tree">
+          <div class="asc-name">{{ b.ascendancy }}</div>
+          <app-passive-tree [alloc]="allocSet()" [fresh]="freshSet()" [removed]="removedSet()" [ascendancy]="b.ascendancy" (tip)="ascTip.set($event)" />
+          @if (ascTip(); as tp) {
+            @let info = tipInfo(tp.id);
+            <div class="tip" [style.left.px]="tp.x + 16" [style.top.px]="tp.y + 16" [class]="'tip ' + info.state">
+              <strong>{{ info.name }}</strong>
+              @for (l of info.stats; track $index) {
+                <div>{{ l }}</div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @for (g of passiveGroups(); track g.type) {
+      <h4 class="pgroup">{{ 'mb.p.' + g.type | t }} <em>{{ g.items.length }}</em></h4>
+      <div class="passives">
+        @for (p of g.items; track p.id) {
+          <span [class]="'pas ' + p.type" [class.new]="p.isNew && multiStage()" [title]="passiveTip(p)">
+            {{ p.name }}
+            @if (p.isNew && multiStage()) {
+              <em>{{ 'mb.new' | t }}</em>
+            }
+          </span>
+        }
+      </div>
+    }
+    @if (smallPassives().length) {
+      <button class="link-btn more" (click)="showSmall.set(!showSmall())">
+        {{ (showSmall() ? 'mb.hideSmall' : 'mb.showSmall') | t: { n: smallPassives().length } }}
+      </button>
+      @if (showSmall()) {
+        <div class="passives">
+          @for (p of smallPassives(); track p.id) {
+            <span class="pas small" [class.new]="p.isNew && multiStage()" [title]="passiveTip(p)">{{ p.name }}</span>
+          }
+        </div>
+      }
+    }
+    @if (st.removed.length) {
+      <h4 class="pgroup removed">{{ 'mb.removed' | t }} <em>{{ st.removed.length }}</em></h4>
+      <div class="passives">
+        @for (p of st.removed; track p.id) {
+          <span class="pas gone" [title]="passiveTip(p)">{{ p.name }}</span>
+        }
+      </div>
+    }
+  }
+
+  @if (b.notes) {
+    <details class="card notes">
+      <summary><app-icon name="scroll" [size]="16" /> {{ 'mb.notes' | t }}</summary>
+      <pre>{{ b.notes }}</pre>
+    </details>
+  }
+}

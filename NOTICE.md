@@ -87,6 +87,20 @@ As ilustrações em `public/builds/` (Deadeye, Gemling Legionnaire, Tactician, M
 são arte oficial do **Path of Exile 2 © Grinding Gear Games** (as "BaseClassIllustrations" das ascendências, baixadas do CDN do PoE2DB em
 30/11/2026), usadas nesta ferramenta de fã gratuita e sem fins comerciais.
 
+## Minha build (aba Builds): árvore, gemas e itens
+
+- `public/data/build-planner.json` (nomes dos talentos e das gemas) e `public/data/passive-tree.json` (posições e ligações da árvore)
+  foram gerados por `scripts/import-build-planner-data.mjs` a partir do
+  **[Path of Building Community (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)** (MIT,
+  © 2016 David Gowor e colaboradores): `src/TreeData/<versão>/tree.json` (exportação oficial da árvore pela GGG) e `src/Data/Gems.lua`.
+  A conta da posição de cada talento segue `src/Classes/PassiveTree.lua`.
+- As imagens em `public/art/items/` (gemas, bases e únicos) e o índice `public/data/build-art.json` foram gerados por
+  `scripts/import-build-art.py` a partir do **[RePoE (PoE2)](https://github.com/repoe-fork/poe2)** (dados e arte extraídos do cliente,
+  versão 0.5.5), reduzidas e regravadas em WebP. A arte é do **Path of Exile 2 © Grinding Gear Games**, usada nesta ferramenta de fã
+  gratuita e sem fins comerciais.
+- O formato `.build` é o do Build Planner oficial do jogo, documentado pela GGG em
+  [pathofexile.com/developer/docs/game](https://www.pathofexile.com/developer/docs/game).
+
 ## Missões e recompensas
 
 `public/data/quests.json` (missões e recompensas oficiais) foi gerado por

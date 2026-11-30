@@ -4,6 +4,9 @@
 .builds-body {
   padding: 18px var(--page-x) 40px;
 }
+.builds-body > .subtabs {
+  margin-bottom: 18px;
+}
 
 /* Fichas e botões */
 .chip {

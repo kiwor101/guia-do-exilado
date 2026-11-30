@@ -1,0 +1,222 @@
+/* Overlay da build: mesmo visual dos widgets (widgets.scss), com abas e lista que rola. */
+.build .head .title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 15px;
+  color: #e8dccb;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #3a3027;
+  .sname {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    color: #e3b277;
+    em {
+      font-style: normal;
+      font-size: 13px;
+      color: #8f8272;
+      margin-left: 4px;
+    }
+  }
+  .arrow {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #3b3026;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #d49a5c;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    &:hover:not(:disabled) {
+      border-color: #a9784a;
+    }
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+  .lvl {
+    font-size: 13px;
+    color: #9cc0f0;
+    white-space: nowrap;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  button {
+    flex: 1;
+    padding: 4px 0;
+    border: 1px solid #3b3026;
+    border-radius: 6px;
+    background: transparent;
+    color: #b4a899;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    &:hover {
+      color: #f3ede4;
+    }
+    &.on {
+      border-color: #a9784a;
+      background: rgba(194, 122, 67, 0.22);
+      color: #f4d9b0;
+    }
+  }
+}
+
+.body {
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 2px 10px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #5a4733 transparent;
+}
+
+.from {
+  font-style: normal;
+  font-size: 12px;
+  color: #9cc0f0;
+  white-space: nowrap;
+}
+.later {
+  opacity: 0.45;
+}
+.empty,
+.count {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #b4a899;
+}
+.new-txt {
+  color: #7fd18b;
+}
+
+/* Gemas */
+.skill {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  &:last-child {
+    border-bottom: none;
+  }
+}
+.sk-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  .grow {
+    flex: 1;
+  }
+  font-size: 16px;
+  color: #e39a5b;
+}
+.sups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #d6c8b2;
+  span.later {
+    opacity: 0.45;
+  }
+  .from {
+    margin-left: 3px;
+  }
+}
+
+/* Itens */
+.item {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  &:last-child {
+    border-bottom: none;
+  }
+}
+.it-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  .slot {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8f8272;
+  }
+}
+.it-name {
+  font-size: 15px;
+  color: #ffef7a;
+}
+.mod {
+  font-size: 13px;
+  color: #9cc0f0;
+  line-height: 1.3;
+}
+
+/* Talentos */
+.pgroup {
+  margin: 8px 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f8272;
+}
+.pas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  span {
+    padding: 2px 8px;
+    border: 1px solid #3b3026;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #d6c8b2;
+    &.new {
+      border-color: rgba(127, 209, 139, 0.6);
+      color: #bfeac6;
+    }
+  }
+}
+
+.g-ico {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+.s-ico {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: -3px;
+  margin-right: 3px;
+}
+.item {
+  position: relative;
+  min-height: 44px;
+  padding-right: 48px;
+}
+.i-ico {
+  position: absolute;
+  right: 0;
+  top: 8px;
+  max-width: 42px;
+  max-height: 56px;
+  object-fit: contain;
+}

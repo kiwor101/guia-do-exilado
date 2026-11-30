@@ -657,12 +657,12 @@ function hudHitTick() {
 /* Widgets (alarmes e notas fixas): janelinhas por cima do jogo        */
 /* ------------------------------------------------------------------ */
 
-const WIDGET_KINDS = ['alarm', 'note'];
-const WIDGET_WIDTH = { alarm: 300, note: 330 };
+const WIDGET_KINDS = ['alarm', 'note', 'build'];
+const WIDGET_WIDTH = { alarm: 300, note: 330, build: 360 };
 const widgetWins = {};
 const widgetShown = {};
 const widgetDrag = {};
-const widgetSize = { alarm: 120, note: 140 };
+const widgetSize = { alarm: 120, note: 140, build: 320 };
 let widgetStore = null;
 let widgetPos = {};
 let widgetState = null;
@@ -670,9 +670,10 @@ let widgetState = null;
 function widgetDefaultPosition(kind) {
   const { bounds } = screen.getPrimaryDisplay();
   const z = overlayZoom();
-  return kind === 'alarm'
-    ? { x: Math.round(bounds.x + bounds.width - (WIDGET_WIDTH.alarm + 24) * z), y: Math.round(bounds.y + 90 * z) }
-    : { x: Math.round(bounds.x + 24 * z), y: Math.round(bounds.y + 140 * z) };
+  if (kind === 'alarm') return { x: Math.round(bounds.x + bounds.width - (WIDGET_WIDTH.alarm + 24) * z), y: Math.round(bounds.y + 90 * z) };
+  // Build: à direita, abaixo do alarme (longe do painel de personagem e da árvore, que abrem à esquerda).
+  if (kind === 'build') return { x: Math.round(bounds.x + bounds.width - (WIDGET_WIDTH.build + 24) * z), y: Math.round(bounds.y + 260 * z) };
+  return { x: Math.round(bounds.x + 24 * z), y: Math.round(bounds.y + 140 * z) };
 }
 
 function createWidgetWindow(kind) {
@@ -721,6 +722,7 @@ function evalWidgets(fg = lastFg) {
   const want = {
     alarm: !!widgetState.alarmOverlay && widgetState.alarms.length > 0 && (inGame || ringing),
     note: widgetState.notes.length > 0 && inGame,
+    build: !!widgetState.build && inGame,
   };
   for (const kind of WIDGET_KINDS) {
     const win = widgetWins[kind];
@@ -1536,6 +1538,7 @@ const OBS_OVERLAYS = [
   ['hud', () => hudWin, 1, 'hud'],
   ['alarm', () => widgetWins.alarm, 3, 'widget/alarm'],
   ['note', () => widgetWins.note, 3, 'widget/note'],
+  ['build', () => widgetWins.build, 3, 'widget/build'],
   ['item', () => itemWin, 4, 'item'],
   ['macros', () => macroWin, 5, 'macros'],
   ['regex', () => regexWin, 6, 'regex-quick'],

@@ -225,13 +225,31 @@ export interface HudSnapshot {
 }
 
 /** Overlays de alarme e de notas fixas (janelinhas por cima do jogo). */
-export type WidgetKind = 'alarm' | 'note';
+export type WidgetKind = 'alarm' | 'note' | 'build';
 
 export interface WidgetSnapshot {
   /** O jogador quer ver o overlay dos alarmes (não fechou no X e a opção está ligada). */
   alarmOverlay: boolean;
   alarms: { id: string; label: string; time: string; state: 'running' | 'paused' | 'ringing'; pct: number }[];
   notes: { id: string; title: string; text: string; icon: string; tasks: { id: string; text: string; done: boolean }[] }[];
+  /** Overlay da build ("Minha build" na aba Builds); null = desligado. */
+  build: BuildWidget | null;
+}
+
+export type BuildWidgetTab = 'gems' | 'items' | 'tree';
+
+/** O que o overlay da build mostra (já no idioma do jogo); a janela principal monta e o overlay só desenha. */
+export interface BuildWidget {
+  title: string;
+  stage: string;
+  stageIdx: number;
+  stageCount: number;
+  /** Nível do personagem pelo Client.txt (null = ainda não sabido). */
+  level: number | null;
+  tab: BuildWidgetTab;
+  skills: { title: string; icon: string; from: number; gems: { name: string; icon: string; support: boolean; from: number }[] }[];
+  items: { slot: string; name: string; icon: string; mods: string[]; from: number }[];
+  tree: { total: number; newCount: number; groups: { type: string; names: { name: string; isNew: boolean }[] }[] };
 }
 
 export type WidgetCommand =
@@ -239,7 +257,10 @@ export type WidgetCommand =
   | { type: 'alarm-silence' | 'alarm-close' }
   | { type: 'note-unpin'; id: string }
   | { type: 'note-close' }
-  | { type: 'note-task'; id: string; taskId: string };
+  | { type: 'note-task'; id: string; taskId: string }
+  | { type: 'build-close' }
+  | { type: 'build-stage'; dir: 1 | -1 }
+  | { type: 'build-tab'; tab: BuildWidgetTab };
 
 export interface TimerRun {
   id: string;
